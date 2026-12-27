@@ -1,4 +1,4 @@
-[![SearchForPart: heavy-duty truck and equipment parts](cover.png)](https://searchforpart.com)
+[![SearchForPart: heavy-duty truck and equipment parts](https://raw.githubusercontent.com/searchforpart/searchforpart/main/cover.png)](https://searchforpart.com)
 
 # SearchForPart
 
