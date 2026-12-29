@@ -28,11 +28,39 @@
 - [Research and data](https://searchforpart.com/research)
 - [Parts search box for your own website](https://searchforpart.com/embed)
 
-## For developers and AI agents
+## For Developers & AI Agents
 
-- [MCP server examples](https://github.com/searchforpart/searchforpart-mcp): live parts search, price and stock, read only, no key. Endpoint: `https://searchforpart.com/mcp`
-- [Documentation for AI agents](https://searchforpart.com/agents)
-- [Parts app and open data on Hugging Face](https://huggingface.co/SearchForPart)
+The SearchForPart MCP server gives AI assistants live part search, prices and stock. It is read only and needs no key.
+
+**Address:** `https://searchforpart.com/mcp` (Streamable HTTP)
+
+**Cursor:** add this to `mcp.json`.
+
+```json
+{ "mcpServers": { "searchforpart": { "url": "https://searchforpart.com/mcp" } } }
+```
+
+**Claude:** Settings, Connectors, Add custom connector, then paste the address.
+**ChatGPT:** turn on developer mode, create a connector with the address, no authentication.
+
+| Tool (all `readOnlyHint: true`) | Use it for |
+|---|---|
+| `search_parts` | a part number, cross-reference or words |
+| `check_real_time_availability` | price, stock and delivery time for one number |
+| `get_part_details` | the full listing, with the numbers it replaces |
+| `find_parts_for_machine` | parts listed for a make and model |
+| `list_services_and_pricing` | what we offer and where prices are stated |
+| `get_verified_business_info` | our contact details and policies |
+
+Try asking:
+
+- "Check stock, price and cross-references for an AD-9 air dryer."
+- "Which part replaces number 1673827C91, and what does it cost?"
+- "Find a fuel pump listed for a John Deere 6410."
+
+Have a VIN? The [Python example](https://github.com/searchforpart/searchforpart-mcp/blob/main/examples/python_mcp_client.py) decodes it with NHTSA's free service, then looks up parts for that make and model.
+
+[Code examples, schemas and live tests](https://github.com/searchforpart/searchforpart-mcp) · [Documentation](https://searchforpart.com/agents) · [JSON API](https://searchforpart.com/api/openapi.json) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.searchforpart) · [Data on Hugging Face](https://huggingface.co/SearchForPart)
 
 ## For businesses
 
